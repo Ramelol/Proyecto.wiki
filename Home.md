@@ -18,9 +18,9 @@ A Continuación se analizará las distintas partes del Soc para entender mejor s
 
 Los periféricos que componen el game Boy son:
 
-*SPI-GPO (Pantalla LCD - TFT)
-*SD Card
-*GPI (Botones)
-*UART
-*TIMER
+* SPI-GPO (Pantalla LCD - TFT)
+* SD Card
+* GPI (Botones)
+* UART
+* TIMER
 
