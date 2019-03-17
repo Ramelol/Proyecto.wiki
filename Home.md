@@ -20,7 +20,21 @@ Los periféricos que componen el game Boy son:
 
 * SPI-GPO (Pantalla LCD - TFT)
 * SD Card
-* GPI (Botones)
+* GPI (Botones)http://www.carloshttp://www.carlospes.com/curso_de_lenguaje_c/01_08_03_la_funcion_strcat.phppes.com/curso_de_lenguaje_c/01_08_03_la_funcion_strcat.php
 * UART
 * TIMER
 
+
+
+
+
+![Perifericos](https://user-images.githubusercontent.com/23409417/54483783-b048db80-4827-11e9-94aa-87511892c0f0.png)
+
+
+
+
+**SPI-GPO (Pantalla LCD - TFT)**
+
+La pantalla es de tipo TFT- LCD (Thin Film Transistor-Liquid Crystal Display, Pantalla de cristal líquido de transistores de película fina)  tiene una resolución de 176px X 220px  y 6.7cm x 4.3cm de largo y de ancho respectivamente, se controla mediante el controlador ILI9225 el cual tiene una memoria gráfica RAM (GRAM) Interna de 87,120 bytes, y puede controlarse por varias interfaces, entre ellas SPI.
+
+La pantalla se conecta mediante interfaz tipo SPI (Serial Peripheral Interface) y GPO (general purpose Output) las cuales están implementadas en Hardware, pero el control de los tiles y lo que se mostrará en pantalla se maneja mediante software, a continuación se muestra de el mapa de memoria de la pantalla.
