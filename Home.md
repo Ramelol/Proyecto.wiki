@@ -102,6 +102,6 @@ Este módulo es el encargado de manejar el contador del LM32, con un registro de
 Una interrupción es una suspensión de la ejecución de un proceso, son señales generadas por los perifpericos, estas señales no pasan por el bus de comunicación Wishbone sino que pasan directamente al procesado, las interrupciones se crean para atender un evento de forma inmediata.
 
 ## Bibliografia
-[1]kingston,inicialización sd card,recuperada de:https://www.kingston.com/datasheets/SDCIT-specsheet-64gb_latam.pdf.
+[1]kingston,inicialización sd card,recuperada de:https:/www.kingston.com/datasheets/SDCIT-specsheet-64gb_latam.pdf.
 
 
