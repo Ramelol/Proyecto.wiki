@@ -1,15 +1,28 @@
 Universidad Nacional de Colombia 
-Facultad de Ingeniería - Electrónica Digital ll
+Facultad de Ingeniería - Electrónica Digital ll - Proyecto Final
 # Game Boy
 
 Duvan Andres Agudelo Amado
 
-Ricardo Andres Melo Lopez
+Ricardo Andrés Melo López
 
 Duban Fernando Rosero Meza
 
-El proyecto se enfoca en crear una versión parecida al Game Boy en su versión original,el game boy es una consola de juegos creada por nintendo en el año de 1988, es una de las consolas más vendidas del mundo, este dispositivo utiliza un procesador Sharp LR35902 de 8 bits a 4.194304 MHz, una memoria RAM de 8 kB y una pantalla de 146px X 144px la cual es puede mostrar 4 tonos de gris, también cuenta con un sonido de 4 canales con 2 generadores de ondas de pulso.
+El game boy es una consola de juegos creada por nintendo en el año 1988, es una de las más vendidas del mundo, este dispositivo utiliza un procesador Sharp LR35902 de 8 bits a 4.194304 MHz, una memoria RAM de 8 kB y una pantalla de 146px X 144px la cual es puede mostrar 4 tonos de gris, también cuenta con un sonido de 4 canales con 2 generadores de ondas de pulso.
 
+
+Objetivos:
+ 
+* Objetivo General: Implementar una consola portatil de videojuegos similar al Game Boy usando un system on chip, cargado en la FPGA Artix -7, que incluye el procesador LM32 con algunos perifericos y el bus wishbone.
+
+* Objetivos Específicos: 
+
+   1. 
+
+   2.
+   
+   3.
+ 
 
 **Planteamiento**
 
