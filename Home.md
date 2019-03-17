@@ -87,7 +87,7 @@ Posteriormente se implementa un módulo sd card mediante SPI y GPO, de igual man
 
 El proceso de inicialización de la SDCard debe seguir el diagrama mostrado en la figura
 ![sd](https://user-images.githubusercontent.com/31445996/54497609-a4fabc00-48ca-11e9-82f6-a6c0e5ce2a30.png)
-
+[1]
 ## GPI
 El periférico de entrada general GPI se usa para leer datos enviados desde los 8 pulsadores que tenemos en nuestro Game Boy, para que estos cumplan su función de ejecutar una acción o hacer mover nuestra nave se crean interrupciones para cada pulsador como se puede observar en la configuración de Software.
 
@@ -101,6 +101,7 @@ Este módulo es el encargado de manejar el contador del LM32, con un registro de
 ## Interrupciones
 Una interrupción es una suspensión de la ejecución de un proceso, son señales generadas por los perifpericos, estas señales no pasan por el bus de comunicación Wishbone sino que pasan directamente al procesado, las interrupciones se crean para atender un evento de forma inmediata.
 
-
+##Bibliografia
+[1]kingston,inicialización sd card,recuperada de https://www.kingston.com/datasheets/SDCIT-specsheet-64gb_latam.pdf.
 
 
