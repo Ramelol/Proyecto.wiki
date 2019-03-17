@@ -30,6 +30,7 @@ Para cumplir con el objetivo de recrear una versión similar al Game boy como se
 A Continuación se analizará las distintas partes del Soc para entender mejor su funcionamiento y su unión.
 
 **Periféricos**
+![soc](https://user-images.githubusercontent.com/31445996/54496943-fb63fc80-48c2-11e9-9f1d-566581ea8de5.png)
 
 Los periféricos que componen el game Boy son:
 
