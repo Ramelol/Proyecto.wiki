@@ -86,6 +86,7 @@ Para la comunicación con la tarjeta sd inicialmente se trató de usar el módul
 Posteriormente se implementa un módulo sd card mediante SPI y GPO, de igual manera que con la pantalla SPI se configura config y xfer, posteriormente se debe inicializar.
 
 El proceso de inicialización de la SDCard debe seguir el diagrama mostrado en la figura
+![sd](https://user-images.githubusercontent.com/31445996/54497609-a4fabc00-48ca-11e9-82f6-a6c0e5ce2a30.png)
 
 ## GPI
 El periférico de entrada general GPI se usa para leer datos enviados desde los 8 pulsadores que tenemos en nuestro Game Boy, para que estos cumplan su función de ejecutar una acción o hacer mover nuestra nave se crean interrupciones para cada pulsador como se puede observar en la configuración de Software.
