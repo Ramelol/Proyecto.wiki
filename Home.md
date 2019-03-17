@@ -55,6 +55,12 @@ En la implementación en Hardware encontramos las siguientes señales de salida.
 Esta señal  envía toda la información necesaria mediante SPI a la pantalla, envía información de dirección y de escritura, se configura mediante las funciones de litex spi_config y spi_xfer como se muestra en la siguiente figura.
 
 ** Imagen **
+` interrupt_map = {}
+    soc_interrupt_map = {
+        "timer0": 1, # LiteX Timer
+        "uart":   2, # LiteX UART
+    }
+`
 
 
 
