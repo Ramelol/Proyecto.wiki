@@ -29,7 +29,7 @@ Los periféricos que componen el game Boy son:
 ![Perifericos](https://user-images.githubusercontent.com/23409417/54483783-b048db80-4827-11e9-94aa-87511892c0f0.png)
 
 
-**SPI-GPO (Pantalla LCD - TFT)**
+## SPI-GPO (Pantalla LCD - TFT)
 
 La pantalla es de tipo TFT- LCD (Thin Film Transistor-Liquid Crystal Display, Pantalla de cristal líquido de transistores de película fina)  tiene una resolución de 176px X 220px  y 6.7cm x 4.3cm de largo y de ancho respectivamente, se controla mediante el controlador ILI9225 el cual tiene una memoria gráfica RAM (GRAM) Interna de 87,120 bytes, y puede controlarse por varias interfaces, entre ellas SPI.
 
@@ -60,8 +60,30 @@ Los siguientes pines se implementaron mediante GPO ya que el spi no viene por de
 * rst:
 Al igual que rs, rst se implementó mediante GPO, y la función principal del rst es proveer un reset al periférico en uso. Durante el funcionamiento de la pantalla es rst debe estar en 1 y para reiniciar se debe poner en 0 a través de software.
 
-
 * LED:
 La función que cumple el Pin LED es de aumentar el brillo de la pantalla cuando este se encuentra en 1, se controla por GPO.
 
+ **Inicialización Pantalla**
+
+Al igual que muchos otros periféricos y dispositivos, la pantalla es necesario inicializarla, proporcionarle la información correcta para la secuencia de arranque,  esto se realiza por software definiendo una función void llamada lcd_init en el el script spiLCD.c que es llamada en el main.c, después de este proceso se procede a escribir.
+
+**Imagen Inicialización PAntalla**
+
+## SD Card
+Para la comunicación con la tarjeta sd inicialmente se trató de usar el módulo sd que trae incorporado litex llamado litexsdcard, este módulo usa comunicación sd, en la implementación de hardware, lastimosamente este módulo de litex no funcionó, y que presentó un problema con la configuración, y no generaba una señal de clock coherente y viable para una tarjeta SD.
+Posteriormente se implementa un módulo sd card mediante SPI y GPO, de igual manera que con la pantalla SPI se configura config y xfer, posteriormente se debe inicializar.
+
+El proceso de inicialización de la SDCard debe seguir el diagrama mostrado en la figura
+
+## GPI
+El periférico de entrada general GPI se usa para leer datos enviados desde los pulsadores de la tarjeta Nexys4DDR. 
+
+
+##Uart
+
+##Timer
+Este módulo es el encargado de manejar el contador del LM32, con un registro de cuenta hacia atrás y con la capacidad de generar una interrupción cuando este registro llega a 0. La arquitectura del periférico es similar a la de los dos bloques anteriores. Este periférico posee 6 registros que pueden ser modificados: compare0, compare1, counter0, counter1, {trig0,irqen0,ar0,en0} y {trig1,irqen1,ar1,en1}. Como son6 los posibles registros a modificar, la señal de direccionamiento es wb_adr_i[5:3] tanto para lectura como escritura.
+
+##Interrupciones
+ 
 
