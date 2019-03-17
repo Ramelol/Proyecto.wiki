@@ -22,7 +22,7 @@ Los periféricos que componen el game Boy son:
 
 * SPI-GPO (Pantalla LCD - TFT)
 * SD Card
-* GPI (Botones)http://www.carloshttp://www.carlospes.com/curso_de_lenguaje_c/01_08_03_la_funcion_strcat.phppes.com/curso_de_lenguaje_c/01_08_03_la_funcion_strcat.php
+* GPI (Botones)
 * UART
 * TIMER
 
@@ -85,5 +85,6 @@ El periférico de entrada general GPI se usa para leer datos enviados desde los 
 Este módulo es el encargado de manejar el contador del LM32, con un registro de cuenta hacia atrás y con la capacidad de generar una interrupción cuando este registro llega a 0. La arquitectura del periférico es similar a la de los dos bloques anteriores. Este periférico posee 6 registros que pueden ser modificados: compare0, compare1, counter0, counter1, {trig0,irqen0,ar0,en0} y {trig1,irqen1,ar1,en1}. Como son6 los posibles registros a modificar, la señal de direccionamiento es wb_adr_i[5:3] tanto para lectura como escritura.
 
 ##Interrupciones
- 
+Una interrupción es una suspensión de la ejecución de un proceso, son señales generadas por los perifpericos, estas señales no pasan por el bus de comunicación Wishbone sino que pasan directamente al procesado, las interrupciones se crean para atender un evento de forma inmediata.
+
 
