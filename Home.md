@@ -3,7 +3,9 @@ Facultad de Ingeniería - Electrónica Digital ll
 # Game Boy
 
 Duvan Andres Agudelo Amado
+
 Ricardo Andres Melo Lopez
+
 Duban Fernando Rosero Meza
 
 El proyecto se enfoca en crear una versión parecida al Game Boy en su versión original,el game boy es una consola de juegos creada por nintendo en el año de 1988, es una de las consolas más vendidas del mundo, este dispositivo utiliza un procesador Sharp LR35902 de 8 bits a 4.194304 MHz, una memoria RAM de 8 kB y una pantalla de 146px X 144px la cual es puede mostrar 4 tonos de gris, también cuenta con un sonido de 4 canales con 2 generadores de ondas de pulso.
@@ -24,13 +26,7 @@ Los periféricos que componen el game Boy son:
 * UART
 * TIMER
 
-
-
-
-
 ![Perifericos](https://user-images.githubusercontent.com/23409417/54483783-b048db80-4827-11e9-94aa-87511892c0f0.png)
-
-
 
 
 **SPI-GPO (Pantalla LCD - TFT)**
@@ -38,3 +34,34 @@ Los periféricos que componen el game Boy son:
 La pantalla es de tipo TFT- LCD (Thin Film Transistor-Liquid Crystal Display, Pantalla de cristal líquido de transistores de película fina)  tiene una resolución de 176px X 220px  y 6.7cm x 4.3cm de largo y de ancho respectivamente, se controla mediante el controlador ILI9225 el cual tiene una memoria gráfica RAM (GRAM) Interna de 87,120 bytes, y puede controlarse por varias interfaces, entre ellas SPI.
 
 La pantalla se conecta mediante interfaz tipo SPI (Serial Peripheral Interface) y GPO (general purpose Output) las cuales están implementadas en Hardware, pero el control de los tiles y lo que se mostrará en pantalla se maneja mediante software, a continuación se muestra de el mapa de memoria de la pantalla.
+
+
+En la implementación en Hardware encontramos las siguientes señales de salida.
+
+* mosi: 
+Esta señal  envía toda la información necesaria mediante SPI a la pantalla, envía información de dirección y de escritura, se configura mediante las funciones de litex spi_config y spi_xfer como se muestra en la siguiente figura.
+
+** Imagen **
+
+
+
+* clk: 
+La frecuencia del Reloj se definió con la configuración de la lcd_config como se explicó a en la anterior sección, hay que tener en cuenta que la frecuencia de la pantalla cumple con los requisitos que necesitamos para escribir.
+
+* cs_n:
+El pin de salida cs_n nos permite seleccionar el periférico el cual usaremos, el periférico SPI lo tiene por defecto por lo tanto cada vez que se escribe se activa automáticamente. El parámetro CS_POLARITY en 0 de la dirección de memoria 
+config determina que para seleccionar un periférico la señal se pone en LOW o 0.
+
+
+* rs:
+Los siguientes pines se implementaron mediante GPO ya que el spi no viene por defecto con estos pines, en especial rs tiene una función importante, siempre que se quiere escribir un dato en la pantalla se debe enviar un 1 y un 0 cuando se desea escribir un comando.
+
+
+* rst:
+Al igual que rs, rst se implementó mediante GPO, y la función principal del rst es proveer un reset al periférico en uso. Durante el funcionamiento de la pantalla es rst debe estar en 1 y para reiniciar se debe poner en 0 a través de software.
+
+
+* LED:
+La función que cumple el Pin LED es de aumentar el brillo de la pantalla cuando este se encuentra en 1, se controla por GPO.
+
+
