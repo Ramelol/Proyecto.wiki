@@ -80,7 +80,7 @@ La función que cumple el Pin LED es de aumentar el brillo de la pantalla cuando
 
 Al igual que muchos otros periféricos y dispositivos, la pantalla es necesario inicializarla, proporcionarle la información correcta para la secuencia de arranque,  esto se realiza por software definiendo una función void llamada lcd_init en el el script spiLCD.c que es llamada en el main.c, después de este proceso se procede a escribir.
 
-**Imagen Inicialización PAntalla**
+**Imagen Inicialización Pantalla**
 
 ## SD Card
 Para la comunicación con la tarjeta sd inicialmente se trató de usar el módulo sd que trae incorporado litex llamado litexsdcard, este módulo usa comunicación sd, en la implementación de hardware, lastimosamente este módulo de litex no funcionó, y que presentó un problema con la configuración, y no generaba una señal de clock coherente y viable para una tarjeta SD.
@@ -89,15 +89,18 @@ Posteriormente se implementa un módulo sd card mediante SPI y GPO, de igual man
 El proceso de inicialización de la SDCard debe seguir el diagrama mostrado en la figura
 
 ## GPI
-El periférico de entrada general GPI se usa para leer datos enviados desde los pulsadores de la tarjeta Nexys4DDR. 
+El periférico de entrada general GPI se usa para leer datos enviados desde los 8 pulsadores que tenemos en nuestro Game Boy, para que estos cumplan su función de ejecutar una acción o hacer mover nuestra nave se crean interrupciones para cada pulsador como se puede observar en la configuración de Software.
 
 
-##Uart
+## Uart
+El módulo Uart es es un modulo que permite que el modulo funcional pueda ser conectado a diferentes buses sin tener que re-escribir todo el codigo
 
-##Timer
+## Timer
 Este módulo es el encargado de manejar el contador del LM32, con un registro de cuenta hacia atrás y con la capacidad de generar una interrupción cuando este registro llega a 0. La arquitectura del periférico es similar a la de los dos bloques anteriores. Este periférico posee 6 registros que pueden ser modificados: compare0, compare1, counter0, counter1, {trig0,irqen0,ar0,en0} y {trig1,irqen1,ar1,en1}. Como son6 los posibles registros a modificar, la señal de direccionamiento es wb_adr_i[5:3] tanto para lectura como escritura.
 
-##Interrupciones
+## Interrupciones
 Una interrupción es una suspensión de la ejecución de un proceso, son señales generadas por los perifpericos, estas señales no pasan por el bus de comunicación Wishbone sino que pasan directamente al procesado, las interrupciones se crean para atender un evento de forma inmediata.
+
+
 
 
