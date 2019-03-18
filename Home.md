@@ -154,6 +154,7 @@ El periférico de entrada general GPI se usa para leer datos enviados desde los 
 
 Posteriomente configuramos desde Software lo que hará cada boton y 
 
+![buttons](https://user-images.githubusercontent.com/31445996/54530205-29435280-4950-11e9-82e6-b11dfc4a246d.png)
 
 ## Uart
 El módulo Uart es es un modulo que permite que el modulo funcional pueda ser conectado a diferentes buses sin tener que re-escribir todo el codigo
