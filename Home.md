@@ -13,11 +13,12 @@ El game boy es una consola de juegos creada por nintendo en el año 1988, es una
 
 Objetivos:
  
-* Objetivo General: Implementar una consola portatil de videojuegos similar al Game Boy usando un system on chip, cargado en la FPGA Artix -7, que incluye el procesador LM32 con algunos perifericos y el bus wishbone.
+* Objetivo General:
+Implementar una consola portatil de videojuegos similar al Game Boy usando un system on chip, cargado en la FPGA Artix -7, que incluye el procesador LM32 con algunos perifericos y el bus wishbone.
 
 * Objetivos Específicos: 
 
-   1. 
+   1. Implementar perifericos funcionales como SPI, GPI, UART, TIMER.
 
    2.
    
