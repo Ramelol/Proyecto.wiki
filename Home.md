@@ -181,8 +181,6 @@ El módulo Uart es es un modulo que permite que el modulo funcional pueda ser co
 ## Timer
 Este módulo es el encargado de manejar el contador del LM32, con un registro de cuenta hacia atrás y con la capacidad de generar una interrupción cuando este registro llega a 0. La arquitectura del periférico es similar a la de los dos bloques anteriores. Este periférico posee 6 registros que pueden ser modificados: compare0, compare1, counter0, counter1, {trig0,irqen0,ar0,en0} y {trig1,irqen1,ar1,en1}. Como son6 los posibles registros a modificar, la señal de direccionamiento es wb_adr_i[5:3] tanto para lectura como escritura.
 
-## Pruebas
-
 ## Bibliografía
 [1]kingston,inicialización sd card,recuperada de:https:/www.kingston.com/datasheets/SDCIT-specsheet-64gb_latam.pdf.
 
