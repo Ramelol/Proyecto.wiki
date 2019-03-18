@@ -113,6 +113,7 @@ void lcd_init(void){
 	escribirLCD(0,POWER_CTRL2);
 escribirLCD(1,0x0018);...
 ```
+Después de entender el funcionamiento de la pantalla y de realizar su inicialización el método de prueba fue el correcto encendido y el dibujo de un punto mediante la función dibujar punto `void dibujarPunto(unsigned int x, unsigned int y, uint16_t color)` la cual recibe como parámetros la dirección en x y la dirección en y y un color.
 
 ## SD Card
 Para la comunicación con la tarjeta sd inicialmente se trató de usar el módulo sd que trae incorporado litex llamado litexsdcard, este módulo usa comunicación sd, en la implementación de hardware, lastimosamente este módulo de litex no funcionó, y que presentó un problema con la configuración, y no generaba una señal de clock coherente y viable para una tarjeta SD.
@@ -144,7 +145,13 @@ printf("Respuesta 1 CMD24: %x \n", resp);
 Todo este codigo se encuentra en el archivo `spiSD.c` donde también encontramos funciones como leer desde Sd card, en el momento de realizar todo el cógido se debe probar que esté funcionando por esta razón inicialmente se usó el programa en linux llamado `Programa HDX pero de linux e imagen`, al observar y comparar las diferentes resultados se comprueba que lo que está escrito en la Sd es diferente a lo mostrado en el programa, por lo que deja de usar. Es importante resaltar que la Sd card se escribe y se leen a 512KB ya que esta esta velocidad cumple con los requisitos necesarios en nuestro SOC.
 
 ## GPI
-El periférico de entrada general GPI se usa para leer datos enviados desde los 8 pulsadores que tenemos en nuestro Game Boy, para que estos cumplan su función de ejecutar una acción o hacer mover nuestra nave se crean interrupciones para cada pulsador como se puede observar en la configuración de Software.
+El periférico de entrada general GPI se usa para leer datos enviados desde los 8 pulsadores que tenemos en nuestro Game Boy, para que estos cumplan su función de ejecutar una acción o hacer mover nuestra nave se crean interrupciones para cada pulsador para que el procesador no esté en constante lectura de los periféricos si nó que atienda este periférico cuando sea necesario, en este caso, cuando un botton se hay presionado. En primer lugar debemos crean en hardware la intrrupción, esto lo debemos hacer desde el archivo `base.py` de tal manera que nuestra interrupción se agregue a nuestro mapa de memoria, tal como se observa en la imagen.
+
+
+
+
+
+Posteriomente configuramos desde Software lo que hará cada boton y 
 
 
 ## Uart
@@ -153,8 +160,6 @@ El módulo Uart es es un modulo que permite que el modulo funcional pueda ser co
 ## Timer
 Este módulo es el encargado de manejar el contador del LM32, con un registro de cuenta hacia atrás y con la capacidad de generar una interrupción cuando este registro llega a 0. La arquitectura del periférico es similar a la de los dos bloques anteriores. Este periférico posee 6 registros que pueden ser modificados: compare0, compare1, counter0, counter1, {trig0,irqen0,ar0,en0} y {trig1,irqen1,ar1,en1}. Como son6 los posibles registros a modificar, la señal de direccionamiento es wb_adr_i[5:3] tanto para lectura como escritura.
 
-## Interrupciones
-Una interrupción es una suspensión de la ejecución de un proceso, son señales generadas por los perifpericos, estas señales no pasan por el bus de comunicación Wishbone sino que pasan directamente al procesado, las interrupciones se crean para atender un evento de forma inmediata.
 
 ## Bibliografía
 [1]kingston,inicialización sd card,recuperada de:https:/www.kingston.com/datasheets/SDCIT-specsheet-64gb_latam.pdf.
