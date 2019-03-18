@@ -91,7 +91,7 @@ La función que cumple el Pin LED es de aumentar el brillo de la pantalla cuando
 
 Al igual que muchos otros periféricos y dispositivos, la pantalla es necesario inicializarla, proporcionarle la información correcta para la secuencia de arranque,  esto se realiza por software definiendo una función void llamada lcd_init en el el script spiLCD.c que es llamada en el main.c, después de este proceso se procede a escribir.
 
-``
+```
 void lcd_init(void){
 	spiInit();	
 	//Inicialización de la Pantalla
@@ -112,7 +112,7 @@ void lcd_init(void){
 	//Power-on sequence
 	escribirLCD(0,POWER_CTRL2);
 escribirLCD(1,0x0018);...
-``
+```
 
 ## SD Card
 Para la comunicación con la tarjeta sd inicialmente se trató de usar el módulo sd que trae incorporado litex llamado litexsdcard, este módulo usa comunicación sd, en la implementación de hardware, lastimosamente este módulo de litex no funcionó, y que presentó un problema con la configuración, y no generaba una señal de clock coherente y viable para una tarjeta SD.
