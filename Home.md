@@ -121,6 +121,28 @@ Posteriormente se implementa un módulo sd card mediante SPI y GPO, de igual man
 El proceso de inicialización de la SDCard debe seguir el diagrama mostrado en la figura
 ![sd](https://user-images.githubusercontent.com/31445996/54497609-a4fabc00-48ca-11e9-82f6-a6c0e5ce2a30.png)
 [1]
+
+En la Sd Card se encuentra partes importantes del juego, en primer lugar se debió escribir en la Sd card, para escribir se utiliza la diferentes funciónes de software llamada, acontinuación podemos observar un fragmento de codigo donde se observa que se escribe en la Sd card el título del juego.
+```
+void escribirNombre(void){
+	uint8_t resp = 0;	
+	//CMD24    
+	escribirSpi(0x58);
+	escribirSpi(0x00);
+	escribirSpi(0x00);
+	escribirSpi(0x00);
+	escribirSpi(0x01);
+	escribirSpi(0xFF);
+
+	do{
+		escribirSpi(0xFF);
+       		escribirSpi(0xFF);
+		resp = leerSpi();
+printf("Respuesta 1 CMD24: %x \n", resp);
+
+```
+Todo este codigo se encuentra en el archivo `spiSD.c` donde también encontramos funciones como leer desde Sd card, en el momento de realizar todo el cógido se debe probar que esté funcionando por esta razón inicialmente se usó el programa en linux llamado `Programa HDX pero de linux e imagen`, al observar y comparar las diferentes resultados se comprueba que lo que está escrito en la Sd es diferente a lo mostrado en el programa, por lo que deja de usar. Es importante resaltar que la Sd card se escribe y se leen a 512KB ya que esta esta velocidad cumple con los requisitos necesarios en nuestro SOC.
+
 ## GPI
 El periférico de entrada general GPI se usa para leer datos enviados desde los 8 pulsadores que tenemos en nuestro Game Boy, para que estos cumplan su función de ejecutar una acción o hacer mover nuestra nave se crean interrupciones para cada pulsador como se puede observar en la configuración de Software.
 
