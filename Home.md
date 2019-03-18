@@ -56,7 +56,18 @@ En la implementación en Hardware encontramos las siguientes señales de salida.
 * mosi: 
 Esta señal  envía toda la información necesaria mediante SPI a la pantalla, envía información de dirección y de escritura, se configura mediante las funciones de litex spi_config y spi_xfer como se muestra en la siguiente figura.
 
-** Imagen **
+``
+void spiInit(void){
+	//Configuración SPI
+	unsigned config = 0*OFFLINE;
+        config |= 0*CS_POLARITY | 0*CLK_POLARITY | 0*CLK_PHASE;
+        config |= 0*LSB_FIRST | 0*HALF_DUPLEX;
+        config |= 16*DIV_READ | 16*DIV_WRITE;
+	pantalla_spi_xfer_write( 0b1 | 16*WRITE_LENGTH);	
+        pantalla_spi_config_write(config);
+	printf("Configuración de SPI finalizada: %x\n", config );
+}
+``
 
 * clk: 
 La frecuencia del Reloj se definió con la configuración de la lcd_config como se explicó a en la anterior sección, hay que tener en cuenta que la frecuencia de la pantalla cumple con los requisitos que necesitamos para escribir.
@@ -80,7 +91,28 @@ La función que cumple el Pin LED es de aumentar el brillo de la pantalla cuando
 
 Al igual que muchos otros periféricos y dispositivos, la pantalla es necesario inicializarla, proporcionarle la información correcta para la secuencia de arranque,  esto se realiza por software definiendo una función void llamada lcd_init en el el script spiLCD.c que es llamada en el main.c, después de este proceso se procede a escribir.
 
-**Imagen Inicialización Pantalla**
+``
+void lcd_init(void){
+	spiInit();	
+	//Inicialización de la Pantalla
+	escribirLCD(0,0x0000);
+	escribirLCD(0,POWER_CTRL1);
+	escribirLCD(1,0x0000);
+	escribirLCD(0,POWER_CTRL2);
+	escribirLCD(1,0x0000);
+	escribirLCD(0,POWER_CTRL3);
+	escribirLCD(1,0x0000);
+	escribirLCD(0,POWER_CTRL4);
+	escribirLCD(1,0x0000);
+	escribirLCD(0,POWER_CTRL5);
+	escribirLCD(1,0x0000);
+
+	delay(0.4);
+
+	//Power-on sequence
+	escribirLCD(0,POWER_CTRL2);
+escribirLCD(1,0x0018);...
+``
 
 ## SD Card
 Para la comunicación con la tarjeta sd inicialmente se trató de usar el módulo sd que trae incorporado litex llamado litexsdcard, este módulo usa comunicación sd, en la implementación de hardware, lastimosamente este módulo de litex no funcionó, y que presentó un problema con la configuración, y no generaba una señal de clock coherente y viable para una tarjeta SD.
