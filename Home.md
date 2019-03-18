@@ -50,6 +50,7 @@ La pantalla es de tipo TFT- LCD (Thin Film Transistor-Liquid Crystal Display, Pa
 
 La pantalla se conecta mediante interfaz tipo SPI (Serial Peripheral Interface) y GPO (general purpose Output) las cuales están implementadas en Hardware, pero el control de los tiles y lo que se mostrará en pantalla se maneja mediante software, a continuación se muestra de el mapa de memoria de la pantalla.
 
+![LCD](https://user-images.githubusercontent.com/31445996/54537988-711ea580-4961-11e9-82da-1ff71beaf061.png)
 
 En la implementación en Hardware encontramos las siguientes señales de salida.
 
