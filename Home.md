@@ -118,6 +118,7 @@ Después de entender el funcionamiento de la pantalla y de realizar su inicializ
 ## SD Card
 Para la comunicación con la tarjeta sd inicialmente se trató de usar el módulo sd que trae incorporado litex llamado litexsdcard, este módulo usa comunicación sd, en la implementación de hardware, lastimosamente este módulo de litex no funcionó, y que presentó un problema con la configuración, y no generaba una señal de clock coherente y viable para una tarjeta SD.
 Posteriormente se implementa un módulo sd card mediante SPI y GPO, de igual manera que con la pantalla SPI se configura config y xfer, posteriormente se debe inicializar.
+![sd](https://user-images.githubusercontent.com/31445996/54530159-0749d000-4950-11e9-9728-825a8a2e5bdb.png)
 
 El proceso de inicialización de la SDCard debe seguir el diagrama mostrado en la figura
 ![sd](https://user-images.githubusercontent.com/31445996/54497609-a4fabc00-48ca-11e9-82f6-a6c0e5ce2a30.png)
