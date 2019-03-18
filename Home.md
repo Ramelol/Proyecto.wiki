@@ -18,11 +18,11 @@ Implementar una consola portatil de videojuegos similar al Game Boy usando un sy
 
 * Objetivos Específicos: 
 
-   1. Implementar perifericos funcionales como SPI, GPI, UART, TIMER.
+   1. Implementar estos perifericos funcionales: SPI, GPI, UART, TIMER, SD.
 
-   2.
+   2. Unir los perifericos en un Soc que cumpla las funciones de un gameboy.
    
-   3.
+   3. Con el soc creado emular el demo de un juego.
  
 
 **Planteamiento**
