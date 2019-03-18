@@ -42,6 +42,7 @@ Los periféricos que componen el game Boy son:
 * TIMER
 
 ![Perifericos](https://user-images.githubusercontent.com/23409417/54483783-b048db80-4827-11e9-94aa-87511892c0f0.png)
+![mapa de memoria](https://user-images.githubusercontent.com/31445996/54542173-4b959a00-4969-11e9-9ba7-8fc054e7a72d.png)
 
 
 ## SPI-GPO (Pantalla LCD - TFT)
