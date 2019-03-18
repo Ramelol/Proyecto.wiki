@@ -115,7 +115,7 @@ escribirLCD(1,0x0018);...
 ```
 Después de entender el funcionamiento de la pantalla y de realizar su inicialización el método de prueba fue el correcto encendido y el dibujo de un punto mediante la función dibujar punto `void dibujarPunto(unsigned int x, unsigned int y, uint16_t color)` la cual recibe como parámetros la dirección en x y la dirección en y y un color.
 
-![WhatsApp Image 2019-03-18 at 08 09 45](https://user-images.githubusercontent.com/23409417/54532278-652ce680-4955-11e9-8a71-103b21cbc0d8.jpeg)
+![helloworld](https://user-images.githubusercontent.com/23409417/54532669-5b57b300-4956-11e9-9daa-22f522fb730b.jpeg)
 
 Es importante aclarar, que no todo el juego se encuentra en la Sd card y a que por su compleja escritura es demandaría mucho tiempo hacerlo así, por lo tanto se lee desde la Sdcard y desde la memoria del procesador.
 
