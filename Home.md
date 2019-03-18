@@ -42,7 +42,7 @@ Los periféricos que componen el game Boy son:
 * TIMER
 
 ![Perifericos](https://user-images.githubusercontent.com/23409417/54483783-b048db80-4827-11e9-94aa-87511892c0f0.png)
-![mapa de memoria](https://user-images.githubusercontent.com/31445996/54542173-4b959a00-4969-11e9-9ba7-8fc054e7a72d.png)
+
 
 
 ## SPI-GPO (Pantalla LCD - TFT)
@@ -155,7 +155,7 @@ Todo este codigo se encuentra en el archivo `spiSD.c` donde también encontramos
 ![buttons](https://user-images.githubusercontent.com/31445996/54530205-29435280-4950-11e9-82e6-b11dfc4a246d.png)
 
 El periférico de entrada general GPI se usa para leer datos enviados desde los 8 pulsadores que tenemos en nuestro Game Boy, para que estos cumplan su función de ejecutar una acción o hacer mover nuestra nave se crean interrupciones para cada pulsador para que el procesador no esté en constante lectura de los periféricos si nó que atienda este periférico cuando sea necesario, en este caso, cuando un botton se hay presionado. En primer lugar debemos crean en hardware la intrrupción, esto lo debemos hacer desde el archivo `base.py` de tal manera que nuestra interrupción se agregue a nuestro mapa de memoria, tal como se observa en la imagen.
-
+![mapa de memoria](https://user-images.githubusercontent.com/31445996/54542173-4b959a00-4969-11e9-9ba7-8fc054e7a72d.png)
 Posteriomente configuramos desde Software lo que hará cada boton, como se observa en el codigo siguiente
 ```
 void botton_isr(void){
