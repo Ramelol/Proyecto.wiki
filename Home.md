@@ -56,7 +56,7 @@ En la implementación en Hardware encontramos las siguientes señales de salida.
 * mosi: 
 Esta señal  envía toda la información necesaria mediante SPI a la pantalla, envía información de dirección y de escritura, se configura mediante las funciones de litex spi_config y spi_xfer como se muestra en la siguiente figura.
 
-``
+```
 void spiInit(void){
 	//Configuración SPI
 	unsigned config = 0*OFFLINE;
@@ -67,7 +67,7 @@ void spiInit(void){
         pantalla_spi_config_write(config);
 	printf("Configuración de SPI finalizada: %x\n", config );
 }
-``
+```
 
 * clk: 
 La frecuencia del Reloj se definió con la configuración de la lcd_config como se explicó a en la anterior sección, hay que tener en cuenta que la frecuencia de la pantalla cumple con los requisitos que necesitamos para escribir.
